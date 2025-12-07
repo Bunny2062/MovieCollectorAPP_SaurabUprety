@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Movie Collection Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Movie Collection Manager</h1>
+      <p class="tagline">A small CRUD app that talks to a JSON Server using the Fetch API.</p>
+    </header>
+
+    <section class="controls">
+      <form id="add-movie-form" class="card">
+        <h3>Add New Movie</h3>
+        <div class="row">
+          <input type="text" id="title" placeholder="Title" required>
+          <input type="number" id="year" placeholder="Release Year" required min="1878" max="2100">
+        </div>
+        <input type="text" id="genre" placeholder="Genre">
+        <div class="row">
+          <button type="submit" class="btn primary">Add Movie</button>
+          <button type="button" id="refresh-btn" class="btn">Refresh</button>
+        </div>
+      </form>
+
+      <div class="card search-card">
+        <input id="search-input" placeholder="Search movies by title or genre..." autocomplete="off">
+        <small>Tip: try "sci", "crime", "2010", etc.</small>
+      </div>
+    </section>
+
+    <section>
+      <h2>Movie List</h2>
+      <div id="movie-list" class="grid"></div>
+      <div id="status" class="status"></div>
+    </section>
+
+    <!-- Edit modal -->
+    <div id="modal" class="modal" aria-hidden="true">
+      <div class="modal-content card">
+        <button id="close-modal" class="close-btn" title="Close">✕</button>
+        <h3>Edit Movie</h3>
+        <form id="edit-form">
+          <input type="hidden" id="edit-id">
+          <input type="text" id="edit-title" placeholder="Title" required>
+          <input type="number" id="edit-year" placeholder="Year" required min="1878" max="2100">
+          <input type="text" id="edit-genre" placeholder="Genre">
+          <div class="row">
+            <button class="btn primary" type="submit">Save</button>
+            <button id="cancel-edit" class="btn" type="button">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer>
+      <p>Run <code>json-server --watch movies.json</code> in project folder, then open <code>index.html</code>.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

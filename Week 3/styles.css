@@ -1,0 +1,198 @@
+*{
+    box-sizing:border-box;
+    font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+:root{
+    --bg:#4c658c;--card:#0b1220;
+    --muted:#9aa4b2;
+    --accent:#7dd3fc;
+    --glass: rgba(255,255,255,0.03)
+}
+body{
+    margin:0;background:linear-gradient(180deg,#586380 0%, #081229 100%);
+    color:#e6eef6;padding:24px;
+}
+.container{
+    max-width:900px;
+    margin:0 auto;
+}
+header h1{
+    margin:0;font-size:1.6rem;
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+.tagline{
+    color:var(--muted);
+    margin-top:6px;
+}
+.card{
+    background:var(--card);
+    padding:14px;
+    border-radius:12px;
+    box-shadow:0 6px 24px rgba(2,6,23,0.6);
+}
+.controls{
+    display:grid;
+    grid-template-columns:1fr 340px;
+    gap:16px;margin:18px 0;
+}
+@media (max-width:880px)
+{.controls
+    {grid-template-columns:1fr;}
+} 
+.row{
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+input[type="text"], 
+input[type="number"]{
+    width:100%;padding:10px;
+    border-radius:8px;
+    border:1px solid rgba(255,255,255,0.04);
+    background:var(--glass);color:inherit;
+}
+button.btn{
+    padding:8px 12px;
+    border-radius:10px;
+    border:none;
+    background:transparent;
+    color:var(--accent);
+    cursor:pointer
+}
+button.btn.primary{
+    background:linear-gradient(90deg,#0369a1,#7dd3fc);
+    color:#021024;
+    font-weight:600;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:12px;margin-top:12px;
+}
+.movie-item{
+    padding:12px;
+    border-radius:10px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+}
+.movie-item p{
+    margin:0 0 8px 0;
+    font-weight:600;
+}
+.movie-actions{
+    display:flex;
+    gap:8px;flex-wrap:wrap;
+}
+.small-btn{
+    padding:6px 8px;
+    border-radius:8px;
+    border:1px solid rgba(255,255,255,0.04);
+    background:transparent;cursor:pointer;
+}
+.status{
+    margin-top:12px;
+    color:var(--muted);
+}
+.search-card{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+footer{
+    margin-top:18px;
+    color:var(--muted);
+    font-size:0.9rem
+}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,6,23,0.6);}
+.modal[aria-hidden="false"]{display:flex}
+.modal-content{width:100%;max-width:520px;position:relative;}
+.close-btn{position:absolute;right:12px;top:12px;background:transparent;border:none;color:var(--muted);font-size:16px;cursor:pointer;}
+/* Hide movie-actions (Edit + Delete) by default */
+.movie-actions {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  gap: 6px; /* space between buttons */
+}
+
+/* Show buttons when hovering over the movie item */
+.movie-item:hover .movie-actions {
+  opacity: 1;
+}
+
+/* Optional styling for the Delete button */
+.movie-actions button[data-action="delete"] {
+  background-color: #ff4d4d;
+  border: none;
+  color: white;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease;
+}
+
+.movie-actions button[data-action="delete"]:hover {
+  background-color: #e60000;
+}
+
+/* Optional styling for Edit button */
+.movie-actions button[data-action="edit"] {
+  background-color: #4da6ff;
+  border: none;
+  color: white;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease;
+}
+
+.movie-actions button[data-action="edit"]:hover {
+  background-color: #0066cc;
+}
+
+.movie-actions {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  gap: 6px;
+}
+
+.movie-item:hover .movie-actions {
+  opacity: 1;
+}
+
+.movie-actions button[data-action="delete"] {
+  background-color: #ff4d4d;
+  border: none;
+  color: white;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease;
+}
+
+.movie-actions button[data-action="delete"]:hover {
+  background-color: #e60000;
+}
+
+.movie-actions button[data-action="edit"] {
+  background-color: #4da6ff;
+  border: none;
+  color: white;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease;
+}
+
+.movie-actions button[data-action="edit"]:hover {
+  background-color: #0066cc;
+}
+
